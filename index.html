@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e19">
+<title>GENESIS — Autonomous Business OS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e19;color:#edf2ff;font-family:Arial,sans-serif}
+header{padding:22px 6%;border-bottom:1px solid #253047;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;letter-spacing:3px}
+.logo span{color:#58a6ff}
+.status{font-size:12px;color:#65dba0}
+main{max-width:1100px;margin:auto;padding:35px 22px}
+h1{font-size:clamp(28px,5vw,46px);margin-bottom:10px}
+.sub{color:#96a4bc;line-height:1.6}
+.command{margin:28px 0;background:#111c2e;border:1px solid #293c59;padding:20px;border-radius:15px}
+textarea{width:100%;min-height:85px;background:#0b1423;color:white;border:1px solid #34445d;border-radius:9px;padding:14px;font-size:15px;resize:vertical}
+button{background:#347fe8;color:white;border:0;border-radius:9px;padding:13px 19px;font-weight:bold;cursor:pointer;margin-top:12px}
+button:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin-top:25px}
+.card{background:#111c2e;border:1px solid #263751;border-radius:13px;padding:19px;min-height:115px}
+.card b{display:block;margin-top:13px}
+.card small{color:#91a0b8}
+.section{margin-top:38px}
+#result{white-space:pre-wrap;color:#a9c9ff;line-height:1.6;margin-top:15px}
+footer{text-align:center;color:#72819a;padding:35px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">GENESIS<span>.</span></div>
+ <div class="status">● LOCAL-FIRST PLATFORM</div>
+</header>
+<main>
+ <p class="status">AUTONOMOUS BUSINESS OPERATING SYSTEM</p>
+ <h1>One intelligence.<br>Every business.</h1>
+ <p class="sub">Your central command centre for planning, managing and automating business operations.</p>
+
+ <div class="command">
+  <h3>Talk to GENESIS</h3>
+  <p class="sub">Describe a business objective to get started.</p>
+  <textarea id="goal" placeholder="Example: Help me build and manage an online clothing business..."></textarea>
+  <button onclick="plan()">Analyse my objective →</button>
+  <div id="result"></div>
+ </div>
+
+ <div class="section">
+  <h2>Business command centre</h2>
+  <div class="grid">
+   <div class="card">📊<b>Dashboard</b><small>Business overview</small></div>
+   <div class="card">🧠<b>AI Command</b><small>Intelligence centre</small></div>
+   <div class="card">🏢<b>Businesses</b><small>Manage businesses</small></div>
+   <div class="card">⚙️<b>Automation</b><small>Operational workflows</small></div>
+   <div class="card">👥<b>Customers</b><small>Customer management</small></div>
+   <div class="card">💰<b>Finance</b><small>Financial overview</small></div>
+   <div class="card">📢<b>Marketing</b><small>Campaign management</small></div>
+   <div class="card">📦<b>Inventory</b><small>Stock management</small></div>
+   <div class="card">📈<b>Analytics</b><small>Performance insights</small></div>
+   <div class="card">🛡️<b>Owner Control</b><small>Permissions and security</small></div>
+  </div>
+ </div>
+ <div class="section">
+  <h2>System status</h2>
+  <p class="sub">Application interface: Initialised<br>Local AI engine: Not connected yet<br>Business automation: Development pending</p>
+ </div>
+</main>
+<footer>PROJECT GENESIS · Building the future of autonomous business</footer>
+<script>
+function plan(){
+ const goal=document.getElementById('goal').value.trim();
+ const result=document.getElementById('result');
+ if(!goal){result.textContent='Please describe your business objective first.';return;}
+ result.textContent='Objective received and saved locally.\\n\\nGENESIS AI engine is not connected yet. This is the first interface milestone; intelligent planning and execution will be added in the next development phases.';
+ localStorage.setItem('genesis_last_objective',goal);
+}
+</script>
+</body>
+</html>
